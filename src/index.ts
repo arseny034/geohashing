@@ -1,4 +1,4 @@
-export { Coordinates, HashInt, Bbox, Direction, Neighbors, GeoJsonFeature } from './types';
+export type { Coordinates, HashInt, Bbox, Direction, Neighbors, GeoJsonFeature } from './types';
 export { encodeInt, decodeInt, encodeBase32, decodeBase32 } from './hashing';
 export {
   getNeighborInt,

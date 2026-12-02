@@ -20,14 +20,7 @@ export interface Bbox {
 }
 
 export type Direction =
-  | 'north'
-  | 'northEast'
-  | 'east'
-  | 'southEast'
-  | 'south'
-  | 'southWest'
-  | 'west'
-  | 'northWest';
+  'north' | 'northEast' | 'east' | 'southEast' | 'south' | 'southWest' | 'west' | 'northWest';
 
 export type Neighbors<T extends number | string> = Record<`${Direction}`, T>;
 
