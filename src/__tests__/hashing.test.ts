@@ -88,6 +88,34 @@ describe('hashing module', () => {
     expect(() => encodeBase32(lat, tooBigLng)).toThrow(RangeError);
   });
 
+  test('throws error due to non-numeric latitude or longitude', () => {
+    const [lat, lng] = [38.722, -9.1393];
+    const invalidValues = [undefined, null, NaN, '-9.1393', '', {}, []] as unknown[] as number[];
+
+    for (const invalidValue of invalidValues) {
+      expect(() => encodeBase32(lat, invalidValue)).toThrow(TypeError);
+      expect(() => encodeBase32(invalidValue, lng)).toThrow(TypeError);
+      expect(() => encodeInt(lat, invalidValue)).toThrow(TypeError);
+      expect(() => encodeInt(invalidValue, lng)).toThrow(TypeError);
+    }
+
+    expect(() => encodeBase32(lat, undefined as unknown as number)).toThrow(
+      'Value must be a number, received: undefined',
+    );
+  });
+
+  test('throws error due to non-integer base-32 hash length or bit depth', () => {
+    const [lat, lng] = [38.722, -9.1393];
+    const [hashInt] = givenHash('1100011111101011100011000011111');
+    const invalidValues = [null, NaN, '5', 4.5, Infinity, {}] as unknown[] as number[];
+
+    for (const invalidValue of invalidValues) {
+      expect(() => encodeBase32(lat, lng, invalidValue)).toThrow(TypeError);
+      expect(() => encodeInt(lat, lng, invalidValue)).toThrow(TypeError);
+      expect(() => decodeInt(hashInt, invalidValue)).toThrow(TypeError);
+    }
+  });
+
   test('decodes base-32 hash', () => {
     const hashBase32 = 'ww8p1r4t8';
     const [expectedLat, expectedLng] = [37.83238649368286, 112.55838632583618];

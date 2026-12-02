@@ -29,6 +29,16 @@ describe('neighbors module', () => {
     expect(() => getNeighborInt(hashInt, direction, tooBigBitDepth)).toThrow(RangeError);
   });
 
+  test("throws error due to non-integer bit depth while calculating neighbor's hash", () => {
+    const [hashInt] = givenHash('1100011111101011100011000011111');
+    const invalidValues = [null, NaN, '31', 30.5] as unknown[] as number[];
+
+    for (const invalidValue of invalidValues) {
+      expect(() => getNeighborInt(hashInt, 'north', invalidValue)).toThrow(TypeError);
+      expect(() => getNeighborsInt(hashInt, invalidValue)).toThrow(TypeError);
+    }
+  });
+
   test("calculates neighbor's base-32 hash", () => {
     const hashBase32 = 'ww8p1r4t8';
     const direction = 'east';

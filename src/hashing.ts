@@ -22,6 +22,9 @@ import {
  * The bigger the value, the smaller the encoded cell.
  * Must be between 1 and 9.
  * @returns Geohash Base32 string (Geohash version of Base32).
+ * @throws {TypeError} if `lat` or `lng` is not a number (e.g. `undefined`, `NaN` or a string),
+ * or if `length` is not an integer.
+ * @throws {RangeError} if `lat`, `lng` or `length` is out of the allowed range.
  */
 export function encodeBase32(lat: number, lng: number, length: number = BASE32_HASH_MAX_LENGTH) {
   assertLatLngIsValid(lat, lng);
@@ -49,6 +52,9 @@ export function decodeBase32(hashBase32: string) {
  * The bigger the value, the smaller the encoded cell.
  * Can be either even or odd. Must be between 1 and 52.
  * @returns Geohash integer
+ * @throws {TypeError} if `lat` or `lng` is not a number (e.g. `undefined`, `NaN` or a string),
+ * or if `bitDepth` is not an integer.
+ * @throws {RangeError} if `lat`, `lng` or `bitDepth` is out of the allowed range.
  */
 export function encodeInt(lat: number, lng: number, bitDepth: number = MAX_BIT_DEPTH) {
   assertLatLngIsValid(lat, lng);

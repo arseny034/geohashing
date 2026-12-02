@@ -41,16 +41,16 @@ console.log(`Longitude: ${lng}±${error.lng}`);
 ```
 
 ## Support of two Geohash formats
-Geohash can be either an integer number or a Base32 string (Geohash uses its own [Base32 variant](https://en.wikipedia.org/wiki/Base32#Geohash)).
+A Geohash can be either an integer or a Base32 string (Geohash uses its own [Base32 variant](https://en.wikipedia.org/wiki/Base32#Geohash)).
 The precision of a Geohash integer is defined by its bit depth, which must be between 1 and 52.
 The precision of a Geohash Base32 string is defined by its length, which must be between 1 and 9.
 
-Bit depth can be either odd or even.
+The bit depth can be either odd or even.
 An odd bit depth results in equal latitude and longitude errors,
-which means that an encoded cell must be square.
-However, due to the nonlinearity of the coordinate system, it depends a lot on latitude
+which means that the encoded cell is square.
+However, due to the nonlinearity of the coordinate system, the actual shape of the cell depends a lot on latitude
 (compare [the cell at the equator](https://geojson.io/#data=data:application/json,%7B%0A%20%20%22type%22%3A%20%22Feature%22%2C%0A%20%20%22bbox%22%3A%20%5B%0A%20%20%20%2043.9947509765625%2C%0A%20%20%20%200%2C%0A%20%20%20%2044.000244140625%2C%0A%20%20%20%200.0054931640625%0A%20%20%5D%2C%0A%20%20%22geometry%22%3A%20%7B%0A%20%20%20%20%22type%22%3A%20%22Polygon%22%2C%0A%20%20%20%20%22coordinates%22%3A%20%5B%0A%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%2043.9947509765625%2C%0A%20%20%20%20%20%20%20%20%20%200%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%2044.000244140625%2C%0A%20%20%20%20%20%20%20%20%20%200%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%2044.000244140625%2C%0A%20%20%20%20%20%20%20%20%20%200.0054931640625%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%2043.9947509765625%2C%0A%20%20%20%20%20%20%20%20%20%200.0054931640625%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%2043.9947509765625%2C%0A%20%20%20%20%20%20%20%20%20%200%0A%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20%20%20%5D%0A%20%20%20%20%5D%0A%20%20%7D%2C%0A%20%20%22properties%22%3A%20%7B%0A%20%20%20%20%22lat%22%3A%200.00274658203125%2C%0A%20%20%20%20%22lng%22%3A%2043.99749755859375%2C%0A%20%20%20%20%22error%22%3A%20%7B%0A%20%20%20%20%20%20%22lat%22%3A%200.00274658203125%2C%0A%20%20%20%20%20%20%22lng%22%3A%200.00274658203125%0A%20%20%20%20%7D%0A%20%20%7D%0A%7D)
-and [more northerly cell](https://geojson.io/#data=data:application/json,%7B%0A%20%20%22type%22%3A%20%22Feature%22%2C%0A%20%20%22bbox%22%3A%20%5B%0A%20%20%20%2043.9947509765625%2C%0A%20%20%20%2040.49560546875%2C%0A%20%20%20%2044.000244140625%2C%0A%20%20%20%2040.5010986328125%0A%20%20%5D%2C%0A%20%20%22geometry%22%3A%20%7B%0A%20%20%20%20%22type%22%3A%20%22Polygon%22%2C%0A%20%20%20%20%22coordinates%22%3A%20%5B%0A%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%2043.9947509765625%2C%0A%20%20%20%20%20%20%20%20%20%2040.49560546875%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%2044.000244140625%2C%0A%20%20%20%20%20%20%20%20%20%2040.49560546875%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%2044.000244140625%2C%0A%20%20%20%20%20%20%20%20%20%2040.5010986328125%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%2043.9947509765625%2C%0A%20%20%20%20%20%20%20%20%20%2040.5010986328125%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%2043.9947509765625%2C%0A%20%20%20%20%20%20%20%20%20%2040.49560546875%0A%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20%20%20%5D%0A%20%20%20%20%5D%0A%20%20%7D%2C%0A%20%20%22properties%22%3A%20%7B%0A%20%20%20%20%22lat%22%3A%2040.49835205078125%2C%0A%20%20%20%20%22lng%22%3A%2043.99749755859375%2C%0A%20%20%20%20%22error%22%3A%20%7B%0A%20%20%20%20%20%20%22lat%22%3A%200.00274658203125%2C%0A%20%20%20%20%20%20%22lng%22%3A%200.00274658203125%0A%20%20%20%20%7D%0A%20%20%7D%0A%7D)).
+and [a more northerly cell](https://geojson.io/#data=data:application/json,%7B%0A%20%20%22type%22%3A%20%22Feature%22%2C%0A%20%20%22bbox%22%3A%20%5B%0A%20%20%20%2043.9947509765625%2C%0A%20%20%20%2040.49560546875%2C%0A%20%20%20%2044.000244140625%2C%0A%20%20%20%2040.5010986328125%0A%20%20%5D%2C%0A%20%20%22geometry%22%3A%20%7B%0A%20%20%20%20%22type%22%3A%20%22Polygon%22%2C%0A%20%20%20%20%22coordinates%22%3A%20%5B%0A%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%2043.9947509765625%2C%0A%20%20%20%20%20%20%20%20%20%2040.49560546875%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%2044.000244140625%2C%0A%20%20%20%20%20%20%20%20%20%2040.49560546875%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%2044.000244140625%2C%0A%20%20%20%20%20%20%20%20%20%2040.5010986328125%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%2043.9947509765625%2C%0A%20%20%20%20%20%20%20%20%20%2040.5010986328125%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%2043.9947509765625%2C%0A%20%20%20%20%20%20%20%20%20%2040.49560546875%0A%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20%20%20%5D%0A%20%20%20%20%5D%0A%20%20%7D%2C%0A%20%20%22properties%22%3A%20%7B%0A%20%20%20%20%22lat%22%3A%2040.49835205078125%2C%0A%20%20%20%20%22lng%22%3A%2043.99749755859375%2C%0A%20%20%20%20%22error%22%3A%20%7B%0A%20%20%20%20%20%20%22lat%22%3A%200.00274658203125%2C%0A%20%20%20%20%20%20%22lng%22%3A%200.00274658203125%0A%20%20%20%20%7D%0A%20%20%7D%0A%7D)).
 
 An even bit depth results in a rectangular cell.
 If we had a square cell encoded with a 31-bit depth,
@@ -61,35 +61,35 @@ encoding the same coordinates with a 32-bit depth would result in half the squar
 
 ### encodeInt(lat, lng \[, bitDepth])
 Encodes coordinates and returns a Geohash integer.
-`bitDepth` defines precision of encoding.
+`bitDepth` defines the precision of encoding.
 The bigger the value, the smaller the encoded cell.
 
 ### encodeBase32(lat, lng \[, length])
-Encodes coordinates and returns a Geohash Base32 string. 
-`length` is a number of characters in the output string.
+Encodes coordinates and returns a Geohash Base32 string.
+`length` is the number of characters in the output string.
 The bigger the value, the smaller the encoded cell.
 
 ### decodeInt(hashInt \[, bitDepth])
 Decodes a Geohash integer and returns an object with coordinates:
 ```typescript
 {
-  lat: string;
-  lng: string;
+  lat: number;
+  lng: number;
   error: {
-    lat: string;
-    lng: string;
-  } 
+    lat: number;
+    lng: number;
+  }
 }
 ```
 
 ### decodeBase32(hashBase32)
-Decodes a Geohash Base32 string and returns an object with coordinates like `decodeInt()`.
+Decodes a Geohash Base32 string and returns an object with coordinates, like `decodeInt()` does.
 
 ## Neighbors
 
 ### getNeighborInt(hashInt, direction \[, bitDepth])
-Calculates a Geohash integer of a neighbor cell.
-`direction` specifies which neighbor should be found (e.g. northern, southwestern, etc.)
+Calculates the Geohash integer of a neighboring cell.
+`direction` specifies which neighbor should be found (e.g. `'north'`, `'southWest'`).
 
 ```ts
 import { getNeighborInt } from 'geohashing';
@@ -99,10 +99,10 @@ console.log(neighbor); // 1677051445
 ```
 
 ### getNeighborBase32(hashBase32, direction)
-Calculates Geohash Base32 string of a neighbor cell.
+Calculates the Geohash Base32 string of a neighboring cell.
 
 ### getNeighborsInt(hashInt \[, bitDepth])
-Calculates Geohash integers of all neighbor cells. Returns a `Neghbors` object with the following properties:
+Calculates Geohash integers of all neighboring cells. Returns a `Neighbors` object with the following properties:
 ```typescript
 {
   north:     number;
@@ -117,27 +117,27 @@ Calculates Geohash integers of all neighbor cells. Returns a `Neghbors` object w
 ```
 
 ### getNeighborsBase32(hashBase32)
-Calculates Geohash Base32 strings of all neighbor cells.
-Returns a `Neghbors` object similar to what `getNeighborsInt()` returns, but containing string properties instead.
+Calculates Geohash Base32 strings of all neighboring cells.
+Returns a `Neighbors` object similar to what `getNeighborsInt()` returns, but containing string properties instead.
 
 ## Bounding boxes
 
 ### encodeBboxInt(minLat, minLng, maxLat, maxLng)
 Finds the smallest cell that the given bbox fits into.
-Returns an object with a Geohash integer and bit depth that represent that cell:
+Returns an object with a Geohash integer and a bit depth that represent that cell:
 ```typescript
 { hashInt, bitDepth }
 ```
 [This example](http://geojson.io/#data=data:application/json,%7B%0A%20%20%22type%22%3A%20%22FeatureCollection%22%2C%0A%20%20%22features%22%3A%20%5B%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22type%22%3A%20%22Feature%22%2C%0A%20%20%20%20%20%20%22geometry%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%22type%22%3A%20%22MultiPolygon%22%2C%0A%20%20%20%20%20%20%20%20%22coordinates%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2040.18310749942694%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2044.51623995096614%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2040.18310749942694%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2044.51227395945389%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2040.18729483721813%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2044.51227395945389%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2040.18729483721813%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2044.51623995096614%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2040.18310749942694%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2044.51623995096614%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2040.1824951171875%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2044.5111083984375%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2040.18798828125%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2044.5111083984375%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2040.18798828125%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2044.5166015625%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2040.1824951171875%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2044.5166015625%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2040.1824951171875%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2044.5111083984375%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%22properties%22%3A%20null%0A%20%20%20%20%7D%0A%20%20%5D%0A%7D)
 shows the Geohash integer (which encodes the outer bbox) that would be found
-if the inner bbox was passed into the function.
+if the inner bbox were passed into the function.
 
 ### decodeBboxInt(hashInt \[, bitDepth])
-Calculates edge coordinates of the encoded cell.
+Calculates the edge coordinates of the encoded cell.
 Takes a Geohash integer.
-Returns a `Bbox` object with coordinates: 
+Returns a `Bbox` object with coordinates:
 ```typescript
-{ 
+{
   minLat: number;
   minLng: number;
   maxLat: number;
@@ -146,46 +146,46 @@ Returns a `Bbox` object with coordinates:
 ```
 
 ### encodeBboxBase32(minLat, minLng, maxLat, maxLng)
-Finds a Geohash Base32 string that represents the smallest cell which the given bbox fits into
+Finds a Geohash Base32 string that represents the smallest cell that the given bbox fits into
 (see `encodeBboxInt()`).
 
 ### decodeBboxBase32(hashBase32)
-Calculates edge coordinates of the encoded cell.
+Calculates the edge coordinates of the encoded cell.
 Takes a Geohash Base32 string.
 Returns a `Bbox` object similar to what `decodeBboxInt()` returns.
 
 ### getHashesWithinBboxInt(minLat, minLng, maxLat, maxLng \[, bitDepth])
-Calculates all Geohash integer values within the box.
+Calculates all Geohash integer values within the bounding box.
 Returns an array of Geohash integers.
 
 ### getHashesWithinBboxBase32(minLat, minLng, maxLat, maxLng \[, length])
-Calculates all Geohash Base32 values within the box.
+Calculates all Geohash Base32 values within the bounding box.
 Returns an array of Geohash Base32 strings.
 
 ## Base32
 
 ### intToBase32(intValue, precision)
-Convert an integer to a base-32 string (Geohash Base32 variant is used).
-Precision is required to fill the output with leading zeros if necessary.
+Converts an integer to a Base32 string (the Geohash Base32 variant is used).
+`precision` is required to pad the output with leading zeros if necessary.
 
 ### base32ToInt(base32Value)
-Convert a base-32 string to an integer (Geohash Base32 variant is used).
+Converts a Base32 string to an integer (the Geohash Base32 variant is used).
 
 ## GeoJSON
-The library can convert Geohash to [GeoJSON](https://ru.wikipedia.org/wiki/GeoJSON) Feature.
+The library can convert a Geohash to a [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) Feature.
 
-### hashIntToRectangle(hashInt \[, bitDepth])
-Takes a Geohash integer and bit depth and returns a GeoJSON object,
-where the encoded cell is represented by a [Polygon](https://www.rfc-editor.org/rfc/rfc7946#section-3.1.6)
+### hashIntToPolygon(hashInt \[, bitDepth])
+Takes a Geohash integer and a bit depth and returns a GeoJSON object
+in which the encoded cell is represented by a [Polygon](https://www.rfc-editor.org/rfc/rfc7946#section-3.1.6)
 (see [example](https://geojson.io/#data=data:application/json,%7B%22type%22%3A%22Feature%22%2C%22bbox%22%3A%5B44.5111083984375%2C40.1824951171875%2C44.5166015625%2C40.18798828125%5D%2C%22geometry%22%3A%7B%22type%22%3A%22Polygon%22%2C%22coordinates%22%3A%5B%5B%5B44.5111083984375%2C40.1824951171875%5D%2C%5B44.5166015625%2C40.1824951171875%5D%2C%5B44.5166015625%2C40.18798828125%5D%2C%5B44.5111083984375%2C40.18798828125%5D%2C%5B44.5111083984375%2C40.1824951171875%5D%5D%5D%7D%2C%22properties%22%3A%7B%22lat%22%3A40.18524169921875%2C%22lng%22%3A44.51385498046875%2C%22error%22%3A%7B%22lat%22%3A0.00274658203125%2C%22lng%22%3A0.00274658203125%7D%7D%7D)).
 
-### hashBase32ToRectangle(hashBase32)
-Takes a Geohash Base32 string and returns a GeoJSON object, like `hashIntToRectangle()` does.
+### hashBase32ToPolygon(hashBase32)
+Takes a Geohash Base32 string and returns a GeoJSON object, like `hashIntToPolygon()` does.
 
 ### hashIntArrayToMultiPolygon(hashIntArray)
 Converts an array of Geohash integer/bit depth pairs to a GeoJSON object
 with [MultiPolygon](https://www.rfc-editor.org/rfc/rfc7946#section-3.1.7) geometry
-containing all rectangle areas encoded with provided hashes
+containing all rectangular areas encoded by the provided hashes
 (see [example](https://geojson.io/#data=data:application/json,%7B%22type%22%3A%22Feature%22%2C%22geometry%22%3A%7B%22type%22%3A%22MultiPolygon%22%2C%22coordinates%22%3A%5B%5B%5B%5B-4.39453125%2C48.69140625%5D%2C%5B-4.3505859375%2C48.69140625%5D%2C%5B-4.3505859375%2C48.7353515625%5D%2C%5B-4.39453125%2C48.7353515625%5D%2C%5B-4.39453125%2C48.69140625%5D%5D%5D%2C%5B%5B%5B-4.39453125%2C48.62548828125%5D%2C%5B-4.3505859375%2C48.62548828125%5D%2C%5B-4.3505859375%2C48.6474609375%5D%2C%5B-4.39453125%2C48.6474609375%5D%2C%5B-4.39453125%2C48.62548828125%5D%5D%5D%2C%5B%5B%5B-4.306640625%2C48.6474609375%5D%2C%5B-4.28466796875%2C48.6474609375%5D%2C%5B-4.28466796875%2C48.66943359375%5D%2C%5B-4.306640625%2C48.66943359375%5D%2C%5B-4.306640625%2C48.6474609375%5D%5D%5D%5D%7D%2C%22properties%22%3Anull%7D)).
 
 ### hashBase32ArrayToMultiPolygon(hashBase32Array)
@@ -193,4 +193,4 @@ Converts an array of Geohash Base32 strings to a GeoJSON object,
 like `hashIntArrayToMultiPolygon()` does.
 
 ## License
-geohashing is MIT licensed.
+geohashing is MIT-licensed.

@@ -115,6 +115,18 @@ describe('boxes module', () => {
     expect(() => encodeBboxBase32(minLat, minLng, maxLat, tooBigLng)).toThrow(RangeError);
   });
 
+  test('throws error due to non-numeric bbox coordinates', () => {
+    const [minLat, minLng, maxLat, maxLng] = [38.72, -9.14, 38.73, -9.13];
+    const invalidValue = undefined as unknown as number;
+
+    expect(() => encodeBboxBase32(invalidValue, minLng, maxLat, maxLng)).toThrow(TypeError);
+    expect(() => encodeBboxBase32(minLat, invalidValue, maxLat, maxLng)).toThrow(TypeError);
+    expect(() => encodeBboxBase32(minLat, minLng, invalidValue, maxLng)).toThrow(TypeError);
+    expect(() => encodeBboxBase32(minLat, minLng, maxLat, invalidValue)).toThrow(TypeError);
+    expect(() => getHashesWithinBboxBase32(NaN, minLng, maxLat, maxLng, 5)).toThrow(TypeError);
+    expect(() => getHashesWithinBboxInt(minLat, minLng, maxLat, NaN, 25)).toThrow(TypeError);
+  });
+
   test('calculates all int hashes within a bbox', () => {
     const [minLat, minLng] = [40.17520776009799, 44.50734670780776];
     const [maxLat, maxLng] = [40.18798176349887, 44.51627726366204];

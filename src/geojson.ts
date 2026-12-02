@@ -52,7 +52,7 @@ export function hashIntArrayToMultiPolygon(
 }
 
 /**
- * Coverts a Geohash integer to a GeoJSON object,
+ * Converts a Geohash Base32 string to a GeoJSON object,
  * where the encoded cell is represented by a rectangular
  * [Polygon]{@link https://www.rfc-editor.org/rfc/rfc7946#section-3.1.6}.
  * @see hashIntToPolygon
@@ -65,7 +65,7 @@ export function hashBase32ToPolygon(hashBase32: string) {
 }
 
 /**
- * Coverts a Geohash integer to a GeoJSON object,
+ * Converts a Geohash integer to a GeoJSON object,
  * where the encoded cell is represented by a rectangular
  * [Polygon]{@link https://www.rfc-editor.org/rfc/rfc7946#section-3.1.6}.
  * @example GeoJSON object

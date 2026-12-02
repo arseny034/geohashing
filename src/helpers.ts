@@ -13,7 +13,21 @@ export function compare(a: number, b: number) {
   return a - b;
 }
 
+export function assertIsNumber(value: unknown): asserts value is number {
+  if (typeof value !== 'number' || Number.isNaN(value)) {
+    throw new TypeError(`Value must be a number, received: ${String(value)}`);
+  }
+}
+
+export function assertIsInteger(value: unknown): asserts value is number {
+  if (!Number.isInteger(value)) {
+    throw new TypeError(`Value must be an integer, received: ${String(value)}`);
+  }
+}
+
 export function assertBase32HashLengthIsValid(length: number) {
+  assertIsInteger(length);
+
   const [min, max] = [BASE32_HASH_MIN_LENGTH, BASE32_HASH_MAX_LENGTH];
   if (length < min || length > max) {
     throw new RangeError(`Number of chars must be between ${min} and ${max}`);
@@ -21,6 +35,8 @@ export function assertBase32HashLengthIsValid(length: number) {
 }
 
 export function assertBitDepthIsValid(bitDepth: number) {
+  assertIsInteger(bitDepth);
+
   const [min, max] = [MIN_BIT_DEPTH, MAX_BIT_DEPTH];
   if (bitDepth < min || bitDepth > max) {
     throw new RangeError(`Bit depth must be between ${min} and ${max}`);
@@ -28,6 +44,8 @@ export function assertBitDepthIsValid(bitDepth: number) {
 }
 
 export function assertLatitudeIsValid(lat: number) {
+  assertIsNumber(lat);
+
   const [min, max] = [-LATITUDE_MAX_VALUE, LATITUDE_MAX_VALUE];
   if (lat < min || lat > max) {
     throw new RangeError(`Latitude must be between ${min} and ${max}`);
@@ -35,6 +53,8 @@ export function assertLatitudeIsValid(lat: number) {
 }
 
 export function assertLongitudeIsValid(lng: number) {
+  assertIsNumber(lng);
+
   const [min, max] = [-LONGITUDE_MAX_VALUE, LONGITUDE_MAX_VALUE];
   if (lng < min || lng > max) {
     throw new RangeError(`Longitude must be between ${min} and ${max}`);
