@@ -49,6 +49,13 @@ describe('neighbors module', () => {
     expect(neighborHash).toBe(expectedNeighborHashBase32);
   });
 
+  test('finds neighbors across the 180th meridian', () => {
+    // Fiji: xbp ends at 180 degrees east, and 800 starts at 180 degrees west
+    expect(getNeighborBase32('xbp', 'east')).toBe('800');
+    expect(getNeighborBase32('800', 'west')).toBe('xbp');
+    expect(getNeighborsBase32('xbp')).toMatchObject({ northEast: '802', southEast: '2pb' });
+  });
+
   test("calculates all neighbors' int hashes", () => {
     const [hashInt, bitDepth] = givenHash('110001111110101110001100001111');
     const expectedNeighborsInt = {

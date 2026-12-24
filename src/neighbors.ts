@@ -1,7 +1,7 @@
 import { Direction, Neighbors } from './types';
 import { assertBitDepthIsValid, base32ToInt, intToBase32 } from './helpers';
 import { decodeInt, encodeInt } from './hashing';
-import { BASE32_BITS_PER_CHAR, MAX_BIT_DEPTH } from './constants';
+import { BASE32_BITS_PER_CHAR, LONGITUDE_MAX_VALUE, MAX_BIT_DEPTH } from './constants';
 
 /**
  * Calculates all neighbors' Base32 Geohashes.
@@ -78,9 +78,20 @@ export function translateCell(
   const { lat, lng, error } = decodeInt(hashInt, bitDepth);
   return encodeInt(
     lat + translation.lat * error.lat * 2,
-    lng + translation.lng * error.lng * 2,
+    wrapLongitude(lng + translation.lng * error.lng * 2),
     bitDepth,
   );
+}
+
+// Cells on both sides of the 180th meridian are neighbors
+function wrapLongitude(lng: number) {
+  if (lng > LONGITUDE_MAX_VALUE) {
+    return lng - LONGITUDE_MAX_VALUE * 2;
+  }
+  if (lng < -LONGITUDE_MAX_VALUE) {
+    return lng + LONGITUDE_MAX_VALUE * 2;
+  }
+  return lng;
 }
 
 export const DIRECTION_VECTORS: Record<`${Direction}`, [number, number]> = {
